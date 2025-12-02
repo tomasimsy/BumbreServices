@@ -1,0 +1,660 @@
+
+:root{
+  --brand-yellow: #D6A847;
+  --brand-green: #376c52;
+  --brand-black: #0b0b0b;
+  --accent: #D87328;
+  --dark: #212529;
+}
+
+body{ 
+    font-family: 'Inter', sans-serif;
+background: #fff; color: #111; }
+
+h1, h2, h3, p {
+  font-family: 'Merriweather', serif;
+}
+
+.navbar.bg-black{ background: var(--brand-black) !important; }
+.brand-dot{ width:16px; height:16px; background: var(--brand-green); display:inline-block; border-radius:50%; box-shadow:0 0 0 4px rgba(255, 255, 255, 0.819); }
+
+/* .hero{ background: linear-gradient(180deg, rgba(255,238,170,0.16), rgba(255,238,170,0.04)), url('https://images.unsplash.com/photo-1586773860411-8b3d8a0d7b1b?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat; padding:80px 0; } */
+.hero .card{ border-radius:12px; }
+.icon{ font-size:32px; }
+.step-dot{ width:60px; height:60px; background:var(--brand-yellow); color:var(--brand-black); display:inline-flex; align-items:center; justify-content:center; border-radius:50%; font-weight:700; }
+
+.card.border-warning{ border-color: var(--brand-yellow) !important; }
+
+.bg-green {
+  background: var(--brand-green);
+}
+
+.bg-accent{
+  background-color: var(--accent);
+}
+.bg-dark{
+  background-color: var(--dark);
+}
+.text-green{
+  color: var(--brand-green);
+}
+.btn-warning{ background: var(--brand-yellow); border-color: var(--brand-yellow); }
+.btn-warning.text-dark{ color: #0b0b0b !important; }
+
+footer.bg-black{ background: var(--brand-black); }
+
+@media (max-width: 767px){
+  .hero{ padding:40px 0; }
+  .hero h1{ font-size:28px; }
+}
+
+/* SECTION WRAPPER */
+.hero-section {
+  width: 100%;
+  background: #f9f9f9;
+}
+
+/* LEFT COLUMN TEXT */
+.intro-text {
+  font-size: 24px !important;
+  font-weight: 300;
+}
+
+.hero-name {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.muted-name {
+  color: #b7b7b7;
+}
+
+.hero-description {
+  /* font-size: 18px; */
+  max-width: 550px;
+  margin-top: 1rem;
+}
+
+/* RIGHT COLUMN TEXT */
+.location-text {
+  font-weight: 600;
+  margin: 0;
+}
+
+/* IMAGE AREA */
+.hero-image-wrapper {
+  margin-top: 20px;
+  padding: 0;
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  max-height: 700px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* GRADIENT OVERLAY ABOVE IMAGE */
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.05)
+  );
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* TAG ON BOTTOM RIGHT */
+.hero-tag {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin-bottom: 20px; /* space from bottom */
+  margin-right: 20px;  /* space from right */
+  padding: 15px 20px;
+  /* background: rgba(0, 0, 0, 0.397); */
+  background-color: #376c5291;
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 300;
+  font-size: clamp(24px, 5vw, 56px) !important;  letter-spacing: 1px;
+  border-radius: 12px;
+}
+
+/* For tablets */
+@media (max-width: 992px) {
+  .hero-tag {
+    font-size: 20px;
+    padding: 12px 16px;
+  }
+}
+
+/* For mobile phones */
+@media (max-width: 576px) {
+  .hero-tag {
+    font-size: 16px;
+    padding: 8px 8px;
+  }
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 768px) {
+  .hero-name {
+    font-size: 24px;
+  }
+  
+  .hero-tag {
+    font-size: 24px;
+    padding: 10px 14px;
+  }
+}
+
+
+/* animate fading hero section when start  */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-left,
+.hero-right {
+  animation: fadeSlideUp 1s ease-out forwards;
+  opacity: 0;
+}
+
+.hero-image-wrapper {
+  animation: fadeSlideUp 1s ease-out forwards;
+  opacity: 0;
+  animation-delay: 0.35s;
+}
+/* small utility tweaks */
+.text-muted{ color: #505050 !important; }
+
+/* Make navbar transparent on small screens */
+@media (max-width: 991.98px) {
+/* Dark semi-transparent navbar */
+.navbar {
+  background-color: rgba(0, 0, 0, 0.7) !important; /* black with 70% opacity */
+}
+
+/* Optional: text color to make it readable */
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+}
+
+.navbar .btn-warning {
+  color: #000 !important;
+}
+}
+
+/* Optional: add background when scrolling */
+.navbar.scrolled {
+  background-color: black !important;
+  transition: background-color 0.3s ease;
+}
+
+
+/* contact section  */
+/* Column 1 intro text */
+.intro-text {
+  /* font-weight: bold; */
+  /* font-size: 14px; */
+}
+
+/* Contact icons */
+.contact {
+  display: flex;
+  align-items: center;
+}
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+.contact-label {
+  font-weight: 600;
+}
+.contact-info {
+  margin: 0;
+  font-size: 16px;
+}
+
+ /* image scroll  */
+ .scroll-images {
+  height: 350px;
+  overflow: hidden; /* must hide overflow for smooth animation */
+    border-radius: 10px;
+
+}
+
+.scroll-images-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  animation: scroll-left 8s linear infinite;
+}
+
+.scroll-images-track img {
+  height: 350px;
+  width: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* track moves by half (duplicated set) */
+}
+ 
+
+/* Scroll animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+ 
+
+/* Scrollable business names */
+.business-list{
+  max-height: 100px;
+}
+.scroll-business {
+  overflow-x: auto;
+  white-space: nowrap;
+   /* background-color: #ffcc00; */
+}
+.scroll-business .scroll-business-track .business-item {
+  font-weight: bold;
+  font-size: 34px !important; /* only if necessary */
+  word-spacing: normal;
+ }
+
+.business-list {
+  width: 100%;
+}
+
+/* Auto-scroll for business names */
+.scroll-business {
+  position: relative;
+   overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* Fade effect on left */
+.scroll-business::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px; /* width of the fade */
+  height: 100%;
+  background: linear-gradient(to right, #fff 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none; /* allows clicks to pass through */
+  z-index: 2;
+}
+
+/* Optional: fade on right as well */
+.scroll-business::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 60px;
+  height: 100%;
+  background: linear-gradient(to left, #fff 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scroll-business-track {
+  display: flex;
+  gap: 2rem;
+  animation: scroll-business-right 5s linear infinite;
+}
+
+@keyframes scroll-business-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.business-item {
+  font-weight: bold;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+/* Outer container hides overflow */
+.scrolling-list {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* Track with items slides left */
+.scroll-track {
+  display: flex;
+  gap: 1rem;
+  animation: scrollLeft 5s linear infinite;
+}
+
+/* Each pill */
+.scroll-item {
+  flex: 0 0 auto;
+}
+
+/* Keyframes */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%); /* adjust to match duplicated width */
+  }
+}
+ 
+/* Passion section  */
+/* Section background */
+.experience-section {
+  /* background-color: #f7f7f7; */
+  background-image: url("./assets/pexels/green-square.jpg");
+  padding: 2rem 0;
+  color:#f7f7f7;
+ }
+
+/* Row 1 */
+.row-1 {
+  height: 150px;
+}
+
+.experience-title {
+  font-size: clamp(34px, 2vw, 44px);
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+text-shadow: 2px 2px 0 rgba(38, 38, 38, 0.672);
+}
+
+/* Row 2 */
+.row-2 {
+  height: 150px;
+}
+
+.experience-list, h3{
+  text-shadow: 2px 2px 0 rgba(23, 23, 23, 0.615);
+
+}
+/* Column 1: image */
+.experience-image {
+  flex: 0 0 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.experience-image img {
+  max-height: 120px;
+  width: auto;
+  border-radius: 10px;
+}
+
+/* Columns 2 & 3 wrapper */
+.experience-stats {
+  flex: 0 0 50%;
+}
+
+/* Individual stat columns */
+.experience-col {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.experience-col h3 {
+  font-size: clamp(16px, 3vw, 24px);
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+/* Borders */
+.experience-col.border-start {
+  border-left: 1px solid #000;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .experience-stats {
+    flex-direction: row; /* keep last two columns side by side */
+  }
+
+  .experience-col.border-start {
+    border-left: 1px solid #000; /* keep border even on mobile */
+  }
+}
+
+/* My Services  */
+.my-services-section {
+  background-color: #ffffff;
+}
+
+.section-title {
+  font-size: 54px;
+  font-weight: 700;
+ }
+
+.section-description {
+  font-size: 18px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.call-btn {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.services-heading {
+  font-size: 30px;
+  font-weight: 700;
+  border-left: 6px solid #000;
+  padding-left: 12px;
+}
+
+.service-item {
+  margin-top: 45px;
+  /* background-color: #ffcc00; */
+}
+
+.service-img{
+  border-radius: 10px;
+}
+
+.service-title {
+  font-size: 24px;
+  font-weight: 600;
+  position: sticky;
+  top: 60px; /* Keeps heading visible while scrolling descriptions */
+  background: white;
+  padding: 5px 0;
+  z-index: 5;
+}
+
+.service-description {
+ 
+  margin-top: 10px;
+}
+/* 
+.service-description.visible {
+  opacity: 1;
+  transform: translateY(0);
+} */
+
+/* Create scroll timeline tied to viewport scroll */
+@scroll-timeline scroll-reveal-timeline {
+  source: auto;
+  orientation: block;
+}
+
+/* Element starts hidden */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: revealAnim 1s ease forwards;
+  animation-timeline: scroll-reveal-timeline;
+  animation-range: entry 20% cover 40%;
+}
+
+/* Animation keyframes */
+@keyframes revealAnim {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reveal animation using intersection observer */
+
+/* Documents  */
+.documents-section{
+  background-color: #ffffff;
+}
+.documents-section .container{
+  border-left: solid;
+  border-width: 200px;
+  border-color: #212529;
+  /* background-color: #ffcc00; */
+}
+
+/* MOBILE FIX — when screen is smaller than 768px */
+@media (max-width: 767px) {
+  .documents-section .container {
+    border-left-width: 0px;
+  }
+}
+
+
+.documents-section h3 {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.documents-section p {
+  margin: 0;
+}
+
+.documents-section img {
+  /* max-height: 120px; */
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .documents-section .row {
+    flex-direction: column;
+    height: auto !important;
+  }
+
+  .documents-section .col-md-6 {
+    margin-bottom: 1rem;
+  }
+}
+
+ 
+.important-notice{
+  background-image: url("./assets/pexels/green-square.jpg");
+  color:#f7f7f7;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+  border-radius: 10px;
+  /* padding: 20px 10px; */
+  /* background-color: var(--brand-green); */
+}
+
+/* Keep row height on desktop */
+.custom-row-300 {
+  height: 300px;
+  display: flex;           /* allows columns to stretch */
+}
+
+.custom-row-300 > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image container always keeps them side-by-side */
+.img-pair-container {
+  display: flex;
+  height: 100%;
+}
+
+/* Image wrapper */
+.img-box {
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+
+/* Make image fill the box without distortion */
+.img-box img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Text block */
+.text-block {
+  padding-right: 10px;
+}
+
+/* IMPORTANT — Mobile adjustments */
+@media (max-width: 768px) {
+
+  /* Let the row height follow the tallest content INSTEAD of collapsing */
+  .custom-row-300 {
+    height: auto;
+    min-height: 300px;       /* keeps both sides matching */
+  }
+
+  /* Make both columns stretch equally even when stacked */
+  .custom-row-300 > div {
+    flex: 1;
+  }
+
+  /* Your mobile image height */
+  .img-pair-container,
+  .img-box {
+    height: 140px;
+  }
+}
+/* CSS */
+ 
